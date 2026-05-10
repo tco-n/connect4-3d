@@ -1,8 +1,37 @@
+# Python
 __pycache__/
-*.pyc
-*.pyo
-.env
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# 仮想環境
 venv/
 .venv/
+env/
+.env/
+
+# 環境変数ファイル（絶対にコミットしない）
+.env
+.env.local
+.env.*.local
+*.env
+
+# macOS
 .DS_Store
-*.egg-info/
+.AppleDouble
+
+# エディタ
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ログ
+*.log
+logs/
