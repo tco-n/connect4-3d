@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>立体四目並べ</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="ui-panel">
+        <h1>立体四目並べ</h1>
+
+        <!-- モード選択 -->
+        <div id="mode-selector">
+            <span>モード:</span>
+            <button class="mode-btn active" data-mode="pvc">CPU対戦</button>
+            <button class="mode-btn" data-mode="pvp">2人対戦</button>
+        </div>
+
+        <!-- 難易度選択（CPU対戦時のみ表示） -->
+        <div id="difficulty-selector">
+            <span>難易度:</span>
+            <button class="diff-btn" data-diff="easy">簡単</button>
+            <button class="diff-btn active" data-diff="medium">普通</button>
+            <button class="diff-btn" data-diff="hard">難しい</button>
+        </div>
+
+        <!-- 先手・後手 -->
+        <div id="order-selector">
+            <span>先手:</span>
+            <button class="order-btn active" data-order="1" id="order-btn-1">あなた</button>
+            <button class="order-btn" data-order="2" id="order-btn-2">CPU</button>
+        </div>
+
+        <!-- プレイヤー情報 -->
+        <div id="player-info">
+            <span class="player-tag player1" id="player1-label">あなた ●</span>
+            <span>vs</span>
+            <span class="player-tag player2" id="player2-label">CPU ○</span>
+        </div>
+
+        <!-- ステータス -->
+        <div id="status-message">あなたの番です</div>
+
+        <!-- アクションボタン -->
+        <div id="action-buttons">
+            <button id="undo-btn" disabled>↩ 1手戻る</button>
+            <button id="reset-btn">リセット</button>
+        </div>
+    </div>
+
+    <!-- 3Dキャンバス -->
+    <div id="canvas-container"></div>
+
+    <!-- 勝敗オーバーレイ -->
+    <div id="result-overlay" style="display:none;">
+        <div id="result-card">
+            <p id="result-message"></p>
+            <button onclick="resetGame()">もう一度</button>
+        </div>
+    </div>
+
+    <!-- Three.js (ES Module + importmap) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="/static/game.js"></script>
+</body>
+</html>

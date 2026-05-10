@@ -1,0 +1,218 @@
+/* ベースリセット */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 全体 */
+body {
+    background-color: #1a1a2e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* 3Dキャンバスコンテナ */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+#canvas-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* UIパネル */
+#ui-panel {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    background: rgba(10, 10, 30, 0.75);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* タイトル */
+h1 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+/* モード・先後セレクター（共通レイアウト） */
+#mode-selector,
+#order-selector,
+/* 難易度セレクター */
+#difficulty-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#mode-selector span,
+#order-selector span,
+#difficulty-selector span {
+    font-size: 0.85rem;
+    color: #aaaacc;
+    margin-right: 2px;
+}
+
+.mode-btn,
+.order-btn,
+.diff-btn {
+    flex: 1;
+    padding: 5px 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #aaaacc;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.mode-btn:hover,
+.order-btn:hover,
+.diff-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.mode-btn.active,
+.order-btn.active,
+.diff-btn.active {
+    background: rgba(80, 120, 255, 0.5);
+    color: #ffffff;
+    border-color: rgba(100, 150, 255, 0.8);
+}
+
+/* プレイヤー情報 */
+#player-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #ccccdd;
+}
+
+.player-tag {
+    font-weight: 700;
+}
+
+.player1 {
+    color: #ff4444;
+}
+
+.player2 {
+    color: #4444ff;
+}
+
+/* ステータスメッセージ */
+#status-message {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #ffffff;
+    min-height: 1.4em;
+    font-weight: 500;
+}
+
+/* アクションボタン群 */
+#action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+#undo-btn,
+#reset-btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+#undo-btn:hover:not(:disabled),
+#reset-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+#undo-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* 勝敗オーバーレイ */
+#result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 結果カード */
+#result-card {
+    background: #ffffff;
+    color: #1a1a2e;
+    border-radius: 16px;
+    padding: 40px 48px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#result-message {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#result-card button {
+    padding: 10px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    background: #1a1a2e;
+    color: #ffffff;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#result-card button:hover {
+    opacity: 0.8;
+}
