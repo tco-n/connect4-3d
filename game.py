@@ -50,8 +50,16 @@ class Board:
         }
 
     def copy(self):
-        # "Board" の前方参照は Python 3.9 で問題になるため型ヒントを省略
-        return copy.deepcopy(self)
+        new = object.__new__(Board)
+        # grid だけ値コピー。WIN_LINES は読み取り専用なので参照を共有してコピーを省略
+        new.grid = [[[self.grid[x][y][z] for z in range(4)] for y in range(4)] for x in range(4)]
+        new.current_player = self.current_player
+        new.winner = self.winner
+        new.game_over = self.game_over
+        new.win_line = list(self.win_line)
+        new.last_move = self.last_move
+        new.WIN_LINES = self.WIN_LINES
+        return new
 
     def _generate_win_lines(self) -> list:
         lines = []

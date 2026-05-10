@@ -7,7 +7,7 @@ def get_best_move(board, difficulty: str):
     depth = {
         "easy":   1,
         "medium": 2,
-        "hard":   4,
+        "hard":   3,   # 4 → 3: Render 無料枠の 30 秒タイムアウト対策
     }.get(difficulty, 1)
     best_score = float('-inf')
     best_move = None
